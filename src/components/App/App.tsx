@@ -31,7 +31,7 @@ export default function App() {
 
   const { data, isLoading, isError, isSuccess } = useQuery({
     queryKey: ['notes', debouncedSearch, page],
-    queryFn: () => fetchNotes(page, debouncedSearch),
+    queryFn: () => fetchNotes({ page, search: debouncedSearch }),
     placeholderData: keepPreviousData,
   });
 

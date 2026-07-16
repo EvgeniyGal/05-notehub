@@ -7,9 +7,8 @@ import {
 import type { FormikHelpers } from 'formik';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as Yup from 'yup';
-import type { NoteTag } from '../../types/note';
+import type { NoteTag, NewNote } from '../../types/note';
 import { createNote } from '../../services/noteService';
-import type { CreateNotePayload } from '../../services/noteService';
 import css from './NoteForm.module.css';
 
 interface NoteFormProps {
@@ -46,7 +45,7 @@ export default function NoteForm({ onClose }: NoteFormProps) {
   const queryClient = useQueryClient();
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (values: CreateNotePayload) => createNote(values),
+    mutationFn: (values: NewNote) => createNote(values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notes'] });
       onClose();
